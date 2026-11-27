@@ -2814,12 +2814,16 @@
       transition: background-color var(--d-1) var(--ease-std), color var(--d-1) var(--ease-std), transform 140ms var(--ease-out);
     }
     .cta-btn--ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+    .cta-btn--white { background: var(--white); color: var(--ink); border-color: var(--ink); }
     .cta-btn:active { transform: scale(.97); }
     .cta-btn:disabled { opacity: .55; cursor: progress; }
     .cta-btn:focus-visible { outline: 2px solid var(--violet-ink); outline-offset: 2px; }
+    .cta-arrow { transition: transform 200ms var(--ease-out); }
     @media (hover: hover) and (pointer: fine) {
       .cta-btn:hover { background: var(--violet-ink); border-color: var(--violet-ink); }
       .cta-btn--ghost:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+      .cta-btn--white:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+      .cta-btn:hover .cta-arrow { transform: translate(2px, -2px); }
     }
     .seg-btn:disabled { opacity: .4; cursor: not-allowed; }
 
@@ -3159,7 +3163,7 @@
       font-weight: 500;
       line-height: 1.22;
       letter-spacing: -0.015em;
-      color: var(--brick);
+      color: var(--violet);
       max-width: 30ch;
       text-wrap: balance;
     }
@@ -3461,9 +3465,9 @@
             <div>
               <p class="kicker">01 — Resumen</p>
               <h1 class="headline-display" id="h01" tabindex="-1">
-                <span class="line"><span class="line-inner">Ziaja <em>Med</em>.</span></span>
+                <span class="line"><span class="line-inner">Ziaja.</span></span>
               </h1>
-              <p class="hero-sub" style="margin-top:var(--s-3);">Dermocosmética avanzada para necesidades específicas de la piel</p>
+              <p class="hero-sub" style="margin-top:var(--s-3);">Dermocosmética avanzada para necesidades específicas de la piel.</p>
             </div>
             <hr class="rule-strong" style="margin:0;">
             <p class="lede" id="heroLede">Encuesta realizada a usuarios que participaron en la activación.</p>
@@ -3473,13 +3477,13 @@
                 <div class="seg-group" id="heroBrand" role="group" aria-label="Marca"></div>
               </div>
               <div class="hero-actions-row">
-                <button type="button" class="cta-btn" id="pdfBtn">
+                <button type="button" class="cta-btn cta-btn--white" id="pdfBtn">
                   Descargar PDF
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0L4.8 6.8M8 10l3.2-3.2M2.6 13.4h10.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
-                <a class="cta-btn cta-btn--ghost" href="https://sampliainsights.github.io/samplia-evaluacion/" target="_blank" rel="noopener noreferrer">
-                  Evaluación
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5 4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <a class="cta-btn" href="https://sampliainsights.github.io/samplia-evaluacion/" target="_blank" rel="noopener noreferrer">
+                  Evalúa tu experiencia con Samplia
+                  <svg class="cta-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5 4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
               </div>
               <p class="mono-meta" id="filterStatus" aria-live="polite"></p>
