@@ -331,24 +331,26 @@
     .band::after {
       content: "";
       position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 150vmax;
-      height: 150vmax;
-      margin: -75vmax 0 0 -75vmax;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
       pointer-events: none;
-      background: conic-gradient(
-        from 0deg,
-        transparent 0deg,
-        rgba(255, 255, 255, 0.05) 40deg,
-        transparent 90deg,
-        transparent 360deg
+      background: linear-gradient(
+        100deg,
+        transparent 0%,
+        transparent 35%,
+        rgba(255, 255, 255, 0.28) 48%,
+        rgba(255, 255, 255, 0.05) 58%,
+        transparent 70%,
+        transparent 100%
       );
-      animation: band-spin 28s linear infinite;
+      background-size: 260% 100%;
+      animation: band-sweep 16s linear infinite;
     }
-    @keyframes band-spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    @keyframes band-sweep {
+      from { background-position: 100% 0; }
+      to { background-position: -160% 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       .band::after {
